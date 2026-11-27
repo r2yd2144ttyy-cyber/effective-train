@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0e">
+<title>FF Sensitivity Studio</title>
+<style>
+:root{--bg:#09090c;--panel:#141419;--panel2:#19191f;--red:#ff3048;--red2:#ff5266;--text:#f6f6f8;--muted:#96969f;--line:#2a2a32}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#3b101a55,transparent 40%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:11px}.logo{height:43px;width:43px;border-radius:14px;background:linear-gradient(145deg,#ff5365,#a80019);display:grid;place-items:center;font-size:22px;box-shadow:0 0 24px #ff304833}
+.brand h1{font-size:16px;margin:0;font-weight:900;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px;margin-top:3px}
+.badge{border:1px solid #304334;background:#122016;color:#7ef19a;padding:7px 10px;border-radius:99px;font-size:11px}
+.hero{padding:22px;border:1px solid #3a2026;border-radius:22px;background:linear-gradient(135deg,#221015,#141419 68%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ff304825;border-radius:50%;right:-60px;top:-65px;box-shadow:0 0 0 25px #ff30480a,0 0 0 50px #ff304806}
+.kicker{color:var(--red2);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:27px;line-height:1.1;margin:9px 0}.hero p{color:#b7b7c0;font-size:13px;max-width:450px;line-height:1.55;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#0d0d11a8;border:1px solid #34272b;border-radius:13px;padding:11px}.stat label{color:var(--muted);font-size:10px}.stat strong{display:block;margin-top:5px;font-size:16px}
+.section{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sectionhead h3{margin:0;font-size:15px}.sectionhead span{color:var(--muted);font-size:11px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{background:var(--panel2);border:1px solid var(--line);color:#ddd;border-radius:12px;padding:11px 6px;font-size:12px;font-weight:700;cursor:pointer;transition:.18s}.preset:hover,.preset.active{border-color:var(--red);background:#2a1218;color:#fff;box-shadow:0 0 18px #ff30481a}
+.sliderrow{padding:12px 0;border-bottom:1px solid #24242b}.sliderrow:last-child{border:0;padding-bottom:0}.slhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.slhead label{font-size:13px;font-weight:700}.val{color:var(--red2);font-weight:900;font-size:13px;min-width:34px;text-align:right}
+input[type=range]{width:100%;accent-color:var(--red);height:5px;cursor:pointer}
+.tip{border:1px solid #352c20;background:#1b1711;border-radius:12px;padding:12px;color:#c9bda8;font-size:12px;line-height:1.5;margin-top:13px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.btn{border:0;border-radius:13px;padding:13px;font-weight:800;font-size:13px;cursor:pointer}.save{background:linear-gradient(135deg,var(--red),#bc1028);color:white;box-shadow:0 8px 22px #ff304824}.reset{background:#24242b;color:#eee;border:1px solid #34343c}
+.footer{text-align:center;color:#707079;font-size:10px;margin-top:19px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#202027;border:1px solid #3d3d45;border-radius:12px;padding:11px 16px;font-size:12px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){.wrap{padding-top:30px}.hero h2{font-size:34px}.section{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">🎯</div><div><h1>FF SENSITIVITY STUDIO</h1><small>PLAYER SETTINGS TOOL</small></div></div>
+  <div class="badge">● LOCAL TOOL</div>
+</header>
+<section class="hero">
+  <div class="kicker">TUNE • TEST • SAVE</div>
+  <h2>Make your settings<br>feel right.</h2>
+  <p>Build a sensitivity setup to test in Training Ground. Presets are starting points—adjust them to your device and drag style.</p>
+  <div class="stats">
+    <div class="stat"><label>PROFILE</label><strong id="profileName">Balanced</strong></div>
+    <div class="stat"><label>SETTINGS</label><strong>6 sliders</strong></div>
+    <div class="stat"><label>STORAGE</label><strong id="storageStatus">Not saved</strong></div>
+  </div>
+</section>
+<section class="section">
+  <div class="sectionhead"><h3>Quick Presets</h3><span>Choose a starting setup</span></div>
+  <div class="presets">
+    <button class="preset active" data-preset="balanced">Balanced</button>
+    <button class="preset" data-preset="drag">Drag Focus</button>
+    <button class="preset" data-preset="steady">Steady Aim</button>
+  </div>
+</section>
+<section class="section">
+  <div class="sectionhead"><h3>Sensitivity</h3><span>Range: 0–200</span></div>
+  <div id="sliders"></div>
+  <div class="tip">Tip: Test one slider at a time in Training Ground. If your crosshair overshoots, lower General or Red Dot slightly. If it feels slow, raise it in small steps.</div>
+  <div class="actions"><button class="btn save" id="saveBtn">💾 Save setup</button><button class="btn reset" id="resetBtn">↺ Reset</button></div>
+</section>
+<div class="footer">Independent settings helper • Does not modify Free Fire or automate aiming.<br>Settings save locally in this browser.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const fields=[["General",190],["Red Dot",185],["2× Scope",175],["4× Scope",165],["Sniper Scope",110],["Free Look",150]];
+const presets={balanced:[190,185,175,165,110,150],drag:[195,190,180,170,115,155],steady:[175,165,155,145,95,130]};
+const labels={balanced:"Balanced",drag:"Drag Focus",steady:"Steady Aim"};
+const sliders=document.getElementById("sliders");
+fields.forEach(([name,initial],i)=>{
+ const row=document.createElement("div");row.className="sliderrow";
+ row.innerHTML=`<div class="slhead"><label>${name}</label><span class="val" id="v${i}">${initial}</span></div><input type="range" min="0" max="200" value="${initial}" id="s${i}" aria-label="${name} sensitivity">`;
+ sliders.appendChild(row);
+ row.querySelector("input").addEventListener("input",e=>{document.getElementById("v"+i).textContent=e.target.value;setActive(null);});
+});
+function setActive(key){document.querySelectorAll(".preset").forEach(b=>b.classList.toggle("active",b.dataset.preset===key));document.getElementById("profileName").textContent=key?labels[key]:"Custom";}
+function setValues(values,key){values.forEach((v,i)=>{document.getElementById("s"+i).value=v;document.getElementById("v"+i).textContent=v;});setActive(key);}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>setValues(presets[btn.dataset.preset],btn.dataset.preset)));
+function current(){return fields.map((_,i)=>Number(document.getElementById("s"+i).value))}
+document.getElementById("saveBtn").addEventListener("click",()=>{localStorage.setItem("ffSensitivity",JSON.stringify(current()));localStorage.setItem("ffProfile",document.getElementById("profileName").textContent);document.getElementById("storageStatus").textContent="Saved ✓";toast("Settings saved on this device");});
+document.getElementById("resetBtn").addEventListener("click",()=>{setValues(presets.balanced,"balanced");document.getElementById("storageStatus").textContent="Not saved";toast("Reset to Balanced preset");});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
+try{const saved=JSON.parse(localStorage.getItem("ffSensitivity"));if(saved&&saved.length===6){setValues(saved,null);document.getElementById("profileName").textContent=localStorage.getItem("ffProfile")||"Custom";document.getElementById("storageStatus").textContent="Saved ✓";}}catch(e){}
+</script>
+</body>
+</html>
